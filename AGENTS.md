@@ -3,12 +3,12 @@
 ## Run
 - Dev setup: `pip install -e .` (uses `.venv`); end users can download a binary or install via pipx (see README). Launch from source with `ai-cli`, `python -m ai_cli`, or legacy `python main.py`.
 - API key resolution: `--api-key` > `OPENROUTER_API_KEY` env > project `.env` (only with `--project-env`) > `~/.ai-cli/.env`. Missing key + TTY triggers a one-time secure prompt that saves to `~/.ai-cli/.env`; headless raises `ConfigError`. Never commit a key (project `.env` is gitignored).
-- Run regression tests with `python -B -m unittest discover -s tests -v`. The saved-key permission test requires POSIX. The manual release workflow runs these tests before building binaries.
+- Run regression tests with `python -B -m unittest discover -s tests -v`. The saved-key permission test requires POSIX. CI runs on Windows and Linux; the manual release workflow also runs tests before building binaries.
 
 ## Source of truth
 - Entry: `ai_cli.cli:main` (console script in `pyproject.toml`).
 - Module roles: `cli.py` (loop, session, dispatch; launches TUI unless `--no-tui`/headless), `config.py` (.env + `--model`/`--no-markdown`/`--no-tui`), `models.py` (catalog fetch), `chat.py` (streaming; `iter_stream_chunks()` shared by both UIs), `tui.py` (fullscreen Textual app: history + prompt box + status), `ui.py` (legacy Rich output + toolbar), `stats.py` (token accumulation), `complete.py` (Tab completion).
-- `DEFAULT_MODEL` lives in `config.py` (currently `openrouter/free`). README examples (model name, file list) lag the code — trust the code.
+- `DEFAULT_MODEL` lives in `config.py` (currently `openrouter/free`).
 - `stream_answer()` returns `(answer, usage)`; `usage` may be `None`. `/clear` resets stats too.
 
 ## Windows terminal gotchas (PowerShell is the primary target)
