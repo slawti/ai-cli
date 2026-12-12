@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 320" role="img" aria-labelledby="title description">
+  <title id="title">ai-cli</title>
+  <desc id="description">OpenRouter chat for your terminal, illustrated with a command prompt inside a speech bubble.</desc>
+  <rect width="1120" height="320" rx="24" fill="#141617"/>
+  <path d="M760 1H1096a23 23 0 0 1 23 23v272a23 23 0 0 1-23 23H760Z" fill="#1b2321"/>
+  <rect x="1" y="1" width="1118" height="318" rx="23" fill="none" stroke="#46504c" stroke-width="2"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="64" y="87" fill="#a6e7c8" font-size="21" font-weight="650" letter-spacing="4">OPENROUTER / TERMINAL CHAT</text>
+    <text x="58" y="198" fill="#f6f3ee" font-size="112" font-weight="750" letter-spacing="-5">ai-cli</text>
+    <text x="64" y="253" fill="#c5cdca" font-size="29">Pick a model. Start a conversation.</text>
+  </g>
+  <path d="M847 92h182a31 31 0 0 1 31 31v72a31 31 0 0 1-31 31h-121l-58 37 12-37h-15a31 31 0 0 1-31-31v-72a31 31 0 0 1 31-31Z" fill="#a6e7c8"/>
+  <path d="m877 133 28 25-28 25m56 0h50" fill="none" stroke="#152720" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
