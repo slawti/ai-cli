@@ -1,14 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 320" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="320" viewBox="0 0 1120 320" role="img" aria-labelledby="title description">
   <title id="title">ai-cli</title>
   <desc id="description">OpenRouter chat for your terminal, illustrated with a command prompt inside a speech bubble.</desc>
-  <rect width="1120" height="320" rx="24" fill="#141617"/>
-  <path d="M760 1H1096a23 23 0 0 1 23 23v272a23 23 0 0 1-23 23H760Z" fill="#1b2321"/>
-  <rect x="1" y="1" width="1118" height="318" rx="23" fill="none" stroke="#46504c" stroke-width="2"/>
+  <rect x="1" y="1" width="1118" height="318" rx="23" fill="#141817" stroke="#46504c" stroke-width="2"/>
+  <rect x="18" y="18" width="1084" height="284" rx="13" fill="none" stroke="#2e3c37"/>
+  <path d="M18 58h1084M741 58v244" fill="none" stroke="#2e3c37"/>
+  <circle cx="40" cy="38" r="4" fill="#a6e7c8"/>
+  <circle cx="56" cy="38" r="4" fill="#6c8e7f"/>
+  <circle cx="72" cy="38" r="4" fill="#455951"/>
+  <text x="1078" y="43" text-anchor="end" fill="#b2c8bf" font-family="monospace" font-size="15">~/ai-cli</text>
   <g font-family="system-ui, sans-serif">
-    <text x="64" y="87" fill="#a6e7c8" font-size="21" font-weight="650" letter-spacing="4">OPENROUTER / TERMINAL CHAT</text>
-    <text x="58" y="198" fill="#f6f3ee" font-size="112" font-weight="750" letter-spacing="-5">ai-cli</text>
-    <text x="64" y="253" fill="#c5cdca" font-size="29">Pick a model. Start a conversation.</text>
+    <text x="64" y="119" fill="#a6e7c8" font-size="22" font-weight="650" letter-spacing="3">POWERED BY OPENROUTER</text>
+    <text x="58" y="210" fill="#f6f3ee" font-size="96" font-weight="750" letter-spacing="-4">ai-cli</text>
+    <text x="64" y="260" fill="#d0dad5" font-size="34">AI chat in your terminal.</text>
   </g>
-  <path d="M847 92h182a31 31 0 0 1 31 31v72a31 31 0 0 1-31 31h-121l-58 37 12-37h-15a31 31 0 0 1-31-31v-72a31 31 0 0 1 31-31Z" fill="#a6e7c8"/>
-  <path d="m877 133 28 25-28 25m56 0h50" fill="none" stroke="#152720" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="921" cy="180" r="108" fill="#1a2923" stroke="#344d41"/>
+  <path d="M860 128h122a19 19 0 0 1 19 19v66a19 19 0 0 1-19 19h-80l-34 23 6-23h-14a19 19 0 0 1-19-19v-66a19 19 0 0 1 19-19Z" fill="#a6e7c8"/>
+  <path d="m878 163 21 17-21 17m44 0h40" fill="none" stroke="#152720" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
 </svg>

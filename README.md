@@ -1,8 +1,10 @@
 # ai-cli
 
-![ai-cli — a terminal prompt inside a speech bubble](assets/banner.svg)
+![ai-cli banner with a command prompt inside a speech bubble](assets/banner.svg)
 
-Chat with [OpenRouter](https://openrouter.ai/) models from your terminal. Switch models, stream Markdown replies, and export conversations.
+**Chat with [OpenRouter](https://openrouter.ai/) models from your terminal.** Stream Markdown replies, switch models mid-chat, and save conversations as Markdown.
+
+[Download](#download) · [First chat](#first-chat) · [Commands](#commands) · [Install with pipx](#install-with-pipx-instead)
 
 ## Download
 
@@ -45,7 +47,6 @@ grep '  ai-cli-linux-x86_64$' SHA256SUMS | sha256sum --check - &&
 1. Get an [OpenRouter API key](https://openrouter.ai/keys). You'll need an internet connection.
 2. At the first-run prompt, paste your key and press Enter. Input is hidden. The CLI saves the key in `~/.ai-cli/.env`; keep that file private. If you already set `OPENROUTER_API_KEY`, the prompt is skipped.
 3. Type `Explain what a shell does in two sentences.` and press Enter. The reply streams in the terminal. The default model is `openrouter/free`; individual models are subject to availability and pricing.
-4. Use `/help` for commands, `/models --free` to browse free models, `/save` to export the conversation, or `/exit` to quit.
 
 ```mermaid
 flowchart LR
@@ -55,6 +56,17 @@ flowchart LR
 ```
 
 The fullscreen interface is the default in an interactive terminal. Pass `--no-tui` for the inline prompt. Project `.env` files are ignored unless you pass `--project-env` in a trusted project.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `/help` | Show available commands. |
+| `/models --free` | Browse free models. |
+| `/model <id>` | Switch models without starting a new conversation. |
+| `/save [file]` | Export the conversation as Markdown, excluding the system prompt. |
+| `/clear` | Clear the conversation and reset token counters. |
+| `/exit` | Quit. |
 
 ## Install with pipx instead
 
