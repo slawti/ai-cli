@@ -3,7 +3,7 @@
 API key search order (first hit wins):
   1. `--api-key` flag
   2. `OPENROUTER_API_KEY` environment variable
-  3. project `.env` (current directory — developer override)
+  3. project `.env` (current directory, only with --project-env)
   4. user config `~/.ai-cli/.env` (written by the first-run prompt)
 
 On first run with no key found, an interactive terminal is asked once
@@ -13,10 +13,11 @@ and the key is saved to the user config so it works from any folder.
 import argparse
 import os
 import sys
+import tempfile
 from dataclasses import dataclass
 from pathlib import Path
 
-from dotenv import load_dotenv
+from dotenv import dotenv_values
 
 
 class ConfigError(Exception):
@@ -67,6 +68,7 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="Use the legacy inline prompt instead of the fullscreen TUI.",
     )
+    p.add_argument("--project-env", action="store_true", help="Read ai-cli settings from .env in the current directory.")
     return p
 
 
@@ -99,18 +101,25 @@ def _is_key_line(line: str) -> bool:
 
 def save_key_to_user_config(api_key: str) -> Path:
     """Upsert the key into the user config, preserving other lines."""
-    USER_CONFIG_DIR.mkdir(parents=True, exist_ok=True)
+    USER_CONFIG_DIR.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if os.name == "posix":
+        USER_CONFIG_DIR.chmod(0o700)
     lines = []
     if USER_ENV_FILE.exists():
-        try:
-            lines = USER_ENV_FILE.read_text(encoding="utf-8").splitlines()
-        except OSError:
-            lines = []
+        lines = USER_ENV_FILE.read_text(encoding="utf-8").splitlines()
     lines = [ln for ln in lines if not _is_key_line(ln)]
     if not USER_ENV_FILE.exists():
         lines.append("# ai-cli user config — created on first run. Do not share this file.")
     lines.append(f"{ENV_API_KEY}={api_key}")
-    USER_ENV_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8")
+    with tempfile.NamedTemporaryFile(dir=USER_CONFIG_DIR, delete=False, mode="w", encoding="utf-8") as tmp:
+        temp_path = Path(tmp.name)
+        try:
+            tmp.write("\n".join(lines) + "\n")
+            tmp.close()
+            temp_path.replace(USER_ENV_FILE)
+        finally:
+            tmp.close()
+            temp_path.unlink(missing_ok=True)
     return USER_ENV_FILE
 
 
@@ -130,15 +139,18 @@ def _prompt_for_api_key() -> str:
 
 
 def load_settings(argv=None) -> Settings:
-    load_dotenv(_project_env_file())  # CWD only; missing file is a no-op
-    try:
-        if USER_ENV_FILE.exists():
-            load_dotenv(USER_ENV_FILE)  # override=False: fills gaps only
-    except Exception:
-        pass
     args = build_parser().parse_args(argv)
+    settings = {}
+    if USER_ENV_FILE.exists():
+        if os.name == "posix":
+            USER_CONFIG_DIR.chmod(0o700)
+            USER_ENV_FILE.chmod(0o600)
+        settings.update(dotenv_values(USER_ENV_FILE, interpolate=False))
+    if args.project_env:
+        settings.update(dotenv_values(_project_env_file(), interpolate=False))
+    settings.update(os.environ)
 
-    api_key = (args.api_key or os.getenv(ENV_API_KEY) or "").strip()
+    api_key = (args.api_key or settings.get(ENV_API_KEY) or "").strip()
     if not api_key and _interactive():
         api_key = _prompt_for_api_key()
         if api_key:
@@ -154,8 +166,8 @@ def load_settings(argv=None) -> Settings:
             f"set the {ENV_API_KEY} environment variable, or pass --api-key."
         )
 
-    model = (args.model or os.getenv(ENV_MODEL, DEFAULT_MODEL) or DEFAULT_MODEL).strip()
-    system_prompt = (os.getenv(ENV_SYSTEM_PROMPT, "") or "").strip()
+    model = (args.model or settings.get(ENV_MODEL) or DEFAULT_MODEL).strip()
+    system_prompt = (settings.get(ENV_SYSTEM_PROMPT) or "").strip()
     return Settings(
         api_key=api_key,
         model=model,
